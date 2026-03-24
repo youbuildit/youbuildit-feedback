@@ -43,6 +43,10 @@ Have an idea for a new challenge or platform feature?
 - 🐛 [Report Bug](https://github.com/youbuildit/youbuildit-feedback/issues/new?template=bug-report.md)
 - 💡 [Request Feature](https://github.com/youbuildit/youbuildit-feedback/issues/new?template=feature-request.md)
 
+## 📄 License
+
+This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/) — see [LICENSE](LICENSE) for details.
+
 ---
 
 Happy coding! 🎉
