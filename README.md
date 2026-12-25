@@ -66,7 +66,7 @@ bellows verify --repository youbuildit/youbuildit-feedback --base origin/main --
 
 ## 📄 License
 
-This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0/) — see [LICENSE](LICENSE) for details.
+This project is licensed under the [PolyForm Shield License 1.0.0](https://polyformproject.org/licenses/shield/1.0.0) — see [LICENSE](LICENSE) for details.
 
 ---
 
