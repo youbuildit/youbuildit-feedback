@@ -34,7 +34,7 @@ Have an idea for a new challenge or platform feature?
 
 ## Testing
 
-The checks run locally with [Bellows](https://github.com/cinderwood-labs/bellows), not in a hosted workflow. They confirm that every issue template has a name and description, that every template link in the README opens one, and that the change has no whitespace errors. The tools are pinned by the Flox environment in `.flox`, so you need [Flox](https://flox.dev) installed.
+The checks run locally, not in a hosted workflow. Bellows is the local check runner the maintainers use. The checks confirm that every issue template has a name and description, that every template link in the README opens one, and that the change has no whitespace errors. The tools are pinned by the Flox environment in `.flox`. To run the checks you need both Bellows and [Flox](https://flox.dev) installed.
 
 To run them on your current commit, from the repository root:
 
