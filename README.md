@@ -1,9 +1,11 @@
 # <img src="brand/logo.svg" width="44" height="44" alt="" align="top"> You Build It Feedback
 
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
-  <img src="brand/banner.webp" width="800" alt="Say what to build next. Share feedback from a challenge page, report a bug or pitch an idea with the issue templates.">
-</picture>
+<p>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="brand/banner.png">
+    <img src="brand/banner.webp" width="800" alt="Say what to build next. Share feedback from a challenge page, report a bug or pitch an idea with the issue templates.">
+  </picture>
+</p>
 
 [![GitHub Issues inbox](https://img.shields.io/badge/GitHub%20Issues-inbox-A5D6B9?style=flat-square&labelColor=26754E&logo=github&logoColor=A5D6B9)](https://github.com/youbuildit/youbuildit-feedback/issues)
 [![Markdown issue templates](https://img.shields.io/badge/Markdown-issue%20templates-A5D6B9?style=flat-square&labelColor=26754E&logo=markdown&logoColor=A5D6B9)](.github/ISSUE_TEMPLATE)
