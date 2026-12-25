@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:Geist;src:url(fonts/GeistVF.woff);font-weight:100 900}
+@font-face{font-family:GeistMono;src:url(fonts/GeistMonoVF.woff);font-weight:100 900}
+*{box-sizing:border-box;margin:0}html,body{background:transparent}
+body{font-family:Geist,sans-serif;-webkit-font-smoothing:antialiased}
+#bn{--bg:#f7f7f2;--ink:#292b25;--accent:#26754e;--item:#4d5248;--icon:#7b8174;--pill:#e0eee5;--pillt:#1c573a;--edge:#dfe1d7;--winedge:#d9ded3;--shadow:#29382a1c}
+#bn{position:relative;width:800px;height:440px;overflow:hidden;border-radius:14px;background:var(--bg);border:1px solid var(--edge);color:var(--ink)}
+h2{position:absolute;left:26px;top:28px;font-size:25px;line-height:1.13;letter-spacing:-.045em;font-weight:550;white-space:nowrap}
+h2 em{font-family:Georgia,serif;font-weight:400;color:var(--accent);letter-spacing:-.02em}
+ul{position:absolute;left:14px;top:112px;width:184px;list-style:none;padding:0;display:grid;gap:18px}
+li{white-space:nowrap;height:44px;display:flex;align-items:center;gap:11px;padding:0 13px;border-radius:12px;font-size:17px;font-weight:500;letter-spacing:-.015em;color:var(--item)}
+li svg{width:19px;height:19px;stroke:var(--icon);flex:none}
+li.on{background:var(--pill);color:var(--pillt);font-weight:600}li.on svg{stroke:var(--accent)}
+.win{position:absolute;left:212px;top:24px;width:564px;background:#fff;border:1px solid var(--winedge);border-radius:11px;overflow:hidden;box-shadow:0 14px 40px var(--shadow)}
+.bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 12px;border-bottom:1px solid #dfe1d7;background:#fff}
+.bar i{width:7px;height:7px;border-radius:50%;background:#d9ded3}.bar span{font:500 10.5px GeistMono;color:#676c61;margin-left:9px;white-space:nowrap}
+.view{position:relative;height:334px;overflow:hidden;background:#f7f7f2}
+.cap{position:absolute;left:212px;width:564px;top:399px;text-align:center;font-size:17px;letter-spacing:-.012em;font-weight:500}
+.cur{display:inline-block;width:9px;height:18px;background:#a5d6b9;vertical-align:-3px}
+.form .view{background:#fff;padding:20px 26px;font-size:15.5px;line-height:23px;color:#292b25}
+.form .ttl{font-size:20px;font-weight:600;letter-spacing:-.02em;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #dfe1d7;white-space:nowrap}
+.form .f{margin-bottom:10px}.form .f b{font-weight:600}.form .f p{color:#4d5248;min-height:23px}
+.form .cur{background:#26754e;width:2px;margin-left:1px}
+.view img{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0}
+.ptr{position:absolute;width:26px;height:26px}
+.hl{position:absolute;border-radius:7px;background:#26754e2b}
+</style>
+<div id="bn"><h2></h2><ul></ul><div class="win"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="view"></div></div><p class="cap"></p></div>
+<script src="scenes.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),svg=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+let TL=[];
+// each frame is [html, ticks]
+function plan(s){if(!s.form)return s.frames;
+ const fr=[],F=s.form,shown=F.map(()=>null);
+ const html=(cur=-1)=>`<div class="ttl">${esc(s.title)}</div>`+F.map(([l,v],i)=>`<div class="f"><b>${esc(l)}</b><p>${shown[i]==null?'':esc(shown[i])}${cur===i?'<i class="cur"></i>':''}</p></div>`).join('');
+ fr.push([html(0),3]);F.forEach(([l,v],i)=>{const n=Math.max(3,Math.ceil(v.length/9));for(let k=1;k<=n;k++){shown[i]=v.slice(0,Math.ceil(v.length*k/n));fr.push([html(i),1])}});fr.push([html(),18]);
+ return fr}
+window.load=async()=>{$('h2').innerHTML=BANNER.head;$('ul').innerHTML=BANNER.scenes.map(s=>`<li>${svg(s.icon)}${s.name}</li>`).join('');
+ TL=BANNER.scenes.flatMap((s,i)=>plan(s).map(([h,n])=>[i,h,n]));await document.fonts.load('500 17px Geist');await document.fonts.load('600 17px Geist');await document.fonts.load('450 15px GeistMono');return TL.map(([i,,n])=>[i,n])};
+window.draw=async k=>{const [i,h]=TL[k],s=BANNER.scenes[i];document.querySelectorAll('li').forEach((l,j)=>l.classList.toggle('on',j===i));$('.win').className='win '+(s.form?'form':'site');$('.bar span').textContent=s.bar;$('.view').innerHTML=h;$('.cap').textContent=s.cap;
+ await Promise.all([...document.images].map(m=>m.decode().catch(()=>{})))};
+</script>
