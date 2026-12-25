@@ -1,0 +1,14 @@
+# Bellows is this repository's merge check. There are no hosted workflows.
+# Before a merge: bellows verify --repository youbuildit/youbuildit-feedback --base origin/main --head HEAD --mode head --profile local
+version: 1
+secrets:
+  mode: none
+profiles:
+  local:
+    executor: flox
+    checks:
+      templates:
+        argv: [python3, scripts/check-templates.py]
+      whitespace:
+        argv: [git, diff, --check, origin/main...HEAD]
+        needs: [templates]
