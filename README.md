@@ -32,6 +32,16 @@ Have an idea for a new challenge or platform feature?
 - **Be Respectful**: Remember that there are real people behind the challenges
 - **Search First**: Check if your feedback or issue has already been reported
 
+## Testing
+
+The checks run locally, not in a hosted workflow. Bellows is the local check runner the maintainers use. The checks confirm that every issue template has a name and description, that every template link in the README opens one, and that the change has no whitespace errors. The tools are pinned by the Flox environment in `.flox`. To run the checks you need both Bellows and [Flox](https://flox.dev) installed.
+
+To run them on your current commit, from the repository root:
+
+```sh
+bellows verify --repository youbuildit/youbuildit-feedback --base origin/main --head HEAD --mode head --profile local
+```
+
 ## About You Build It
 
 [You Build It](https://youbuildit.dev) helps developers become better software engineers through coding challenges that build real applications. Instead of abstract algorithmic problems, our challenges focus on practical skills you'll use in your development career.
